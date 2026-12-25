@@ -1,847 +1,762 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chishty Khan — Civil Engineering Portfolio</title>
-<meta name="description" content="Portfolio of Ahmed Ibne Jiyad Khan Chishty, BSc Civil Engineering student — CAD drafting, site work, and structural drawings.">
+<meta name="description" content="Chishty - Civil Engineering Student Portfolio">
+<title>Chishty | Civil Engineering Portfolio</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-  :root{
-    --ink:#12181f;
-    --blueprint:#122d4a;
-    --blueprint-deep:#0b1f36;
-    --blueprint-line:#8fb8d6;
-    --blueprint-line-soft:rgba(143,184,214,0.35);
-    --paper:#f5f2ea;
-    --paper-line:#c9c2b0;
-    --safety:#e0611d;
-    --safety-dark:#b94e14;
-    --white:#ffffff;
-    --mono:'IBM Plex Mono', ui-monospace, monospace;
-    --sans:'IBM Plex Sans', system-ui, sans-serif;
-    --cond:'IBM Plex Sans Condensed', var(--sans);
-    --max:1120px;
-  }
+:root {
+  --bg: #090909;
+  --surface: #121212;
+  --surface2: #191919;
+  --gold: #d6ad60;
+  --gold-light: #f0d49b;
+  --white: #f5f5f5;
+  --muted: #a3a3a3;
+  --border: rgba(214,173,96,.2);
+}
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-  body{
-    margin:0;
-    font-family:var(--sans);
-    color:var(--ink);
-    background:var(--paper);
-    line-height:1.55;
-  }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+}
 
-  a{color:inherit;}
-  img{max-width:100%; display:block;}
+a { text-decoration: none; color: inherit; }
+.container { width: min(1120px, 90%); margin: auto; }
 
-  ::selection{background:var(--safety); color:var(--white);}
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(9,9,9,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
 
-  :focus-visible{
-    outline:3px solid var(--safety);
-    outline-offset:3px;
-  }
+nav {
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-  .wrap{
-    max-width:var(--max);
-    margin:0 auto;
-    padding:0 28px;
-  }
+.logo {
+  font: 800 27px 'Outfit', sans-serif;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
 
-  /* ---------- NAV ---------- */
-  header.site-nav{
-    position:fixed;
-    top:0; left:0; right:0;
-    z-index:100;
-    background:rgba(245,242,234,0.92);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--paper-line);
-  }
-  .nav-inner{
-    max-width:var(--max);
-    margin:0 auto;
-    padding:14px 28px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .nav-mark{
-    font-family:var(--mono);
-    font-size:0.82rem;
-    font-weight:600;
-    letter-spacing:0.02em;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    text-decoration:none;
-  }
-  .nav-mark .dot{
-    width:9px; height:9px;
-    background:var(--safety);
-    display:inline-block;
-    border-radius:1px;
-    transform:rotate(45deg);
-  }
-  nav.links{display:flex; gap:28px;}
-  nav.links a{
-    font-family:var(--mono);
-    font-size:0.78rem;
-    text-decoration:none;
-    letter-spacing:0.03em;
-    color:var(--ink);
-    position:relative;
-    padding-bottom:3px;
-  }
-  nav.links a::after{
-    content:"";
-    position:absolute;
-    left:0; bottom:0;
-    width:0%; height:2px;
-    background:var(--safety);
-    transition:width .25s ease;
-  }
-  nav.links a:hover::after, nav.links a:focus-visible::after{width:100%;}
-  .nav-toggle{display:none;}
+.logo span { color: white; }
 
-  @media (max-width:720px){
-    nav.links{
-      position:fixed;
-      top:52px; right:0; left:0;
-      background:var(--paper);
-      border-bottom:1px solid var(--paper-line);
-      flex-direction:column;
-      gap:0;
-      max-height:0;
-      overflow:hidden;
-      transition:max-height .3s ease;
-    }
-    nav.links.open{max-height:260px;}
-    nav.links a{padding:14px 28px; border-top:1px solid var(--paper-line);}
-    .nav-toggle{
-      display:flex;
-      flex-direction:column;
-      gap:4px;
-      background:none;
-      border:1px solid var(--ink);
-      padding:8px 10px;
-      cursor:pointer;
-    }
-    .nav-toggle span{width:18px; height:2px; background:var(--ink); display:block;}
-  }
+.nav-links {
+  display: flex;
+  gap: 27px;
+  list-style: none;
+}
 
-  /* ---------- HERO (blueprint sheet) ---------- */
-  .hero{
-    position:relative;
-    min-height:100svh;
-    background:var(--blueprint);
-    color:var(--white);
-    display:flex;
-    align-items:center;
-    overflow:hidden;
-    padding-top:70px;
-  }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background-image:
-      linear-gradient(var(--blueprint-line-soft) 1px, transparent 1px),
-      linear-gradient(90deg, var(--blueprint-line-soft) 1px, transparent 1px);
-    background-size:44px 44px;
-    opacity:0.35;
-    pointer-events:none;
-  }
-  .hero::after{
-    content:"";
-    position:absolute; inset:0;
-    background:radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.06), transparent 60%);
-    pointer-events:none;
-  }
-  .hero-frame{
-    position:absolute;
-    inset:18px;
-    border:1px solid var(--blueprint-line-soft);
-    pointer-events:none;
-  }
-  .hero-frame .tick{
-    position:absolute;
-    width:14px; height:14px;
-    border:1px solid var(--blueprint-line);
-  }
-  .tick.tl{top:-1px; left:-1px; border-right:none; border-bottom:none;}
-  .tick.tr{top:-1px; right:-1px; border-left:none; border-bottom:none;}
-  .tick.bl{bottom:-1px; left:-1px; border-right:none; border-top:none;}
-  .tick.br{bottom:-1px; right:-1px; border-left:none; border-top:none;}
+.nav-links a {
+  color: #ccc;
+  font-size: 13px;
+  transition: .3s;
+}
 
-  .hero-inner{
-    position:relative;
-    z-index:2;
-    max-width:var(--max);
-    margin:0 auto;
-    padding:60px 28px;
-    width:100%;
-  }
-  .hero-eyebrow{
-    font-family:var(--mono);
-    font-size:0.78rem;
-    color:var(--blueprint-line);
-    letter-spacing:0.08em;
-    margin-bottom:22px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-  }
-  .hero-eyebrow .rule{
-    height:1px; width:52px;
-    background:var(--blueprint-line);
-    display:inline-block;
-  }
-  h1.hero-name{
-    font-family:var(--cond);
-    font-weight:700;
-    font-size:clamp(2.6rem, 7vw, 5.2rem);
-    line-height:1.02;
-    margin:0 0 18px 0;
-    letter-spacing:-0.01em;
-    max-width:14ch;
-  }
-  .hero-role{
-    font-size:clamp(1.05rem, 2.4vw, 1.4rem);
-    color:#dce8f2;
-    max-width:46ch;
-    margin:0 0 34px 0;
-    font-weight:400;
-  }
-  .hero-cta{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    font-family:var(--mono);
-    font-size:0.85rem;
-    letter-spacing:0.02em;
-    padding:13px 24px;
-    text-decoration:none;
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    border:1px solid transparent;
-    cursor:pointer;
-  }
-  .btn-solid{
-    background:var(--safety);
-    color:var(--white);
-    border-color:var(--safety);
-    transition:background .2s ease, transform .2s ease;
-  }
-  .btn-solid:hover{background:var(--safety-dark); transform:translateY(-1px);}
-  .btn-outline{
-    border-color:var(--blueprint-line);
-    color:var(--white);
-    background:transparent;
-    transition:border-color .2s ease, background .2s ease;
-  }
-  .btn-outline:hover{background:rgba(255,255,255,0.08); border-color:var(--white);}
+.nav-links a:hover { color: var(--gold); }
 
-  .hero-draft{
-    position:absolute;
-    right:6%;
-    top:50%;
-    transform:translateY(-50%);
-    width:min(340px, 32vw);
-    opacity:0.9;
-  }
-  @media (max-width:900px){ .hero-draft{display:none;} }
+.menu-btn {
+  display: none;
+  color: var(--gold);
+  font-size: 23px;
+  cursor: pointer;
+}
 
-  .hero-draft svg{width:100%; height:auto; overflow:visible;}
-  .draw-line{
-    stroke-dasharray:600;
-    stroke-dashoffset:600;
-    animation:draw 2.6s ease forwards;
-  }
-  .draw-line.d2{animation-delay:.25s;}
-  .draw-line.d3{animation-delay:.5s;}
-  .draw-line.d4{animation-delay:.75s;}
-  @keyframes draw{ to{ stroke-dashoffset:0; } }
-  .fade-pt{
-    opacity:0;
-    animation:fadeIn .6s ease forwards;
-    animation-delay:1.9s;
-  }
-  @keyframes fadeIn{ to{opacity:1;} }
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #090909 35%, rgba(9,9,9,.85)),
+    url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600') center/cover;
+}
 
-  .scroll-cue{
-    position:absolute;
-    bottom:26px; left:28px;
-    z-index:2;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-family:var(--mono);
-    font-size:0.72rem;
-    color:var(--blueprint-line);
-    letter-spacing:0.06em;
-  }
-  .scroll-cue svg{width:12px; height:16px;}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: -150px;
+  top: 20%;
+  border: 1px solid rgba(214,173,96,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 55px rgba(214,173,96,.025),
+              0 0 0 110px rgba(214,173,96,.02);
+}
 
-  /* ---------- SECTION SCAFFOLDING ---------- */
-  section{
-    padding:96px 0;
-    position:relative;
-  }
-  section + section{border-top:1px solid var(--paper-line);}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding-top: 75px;
+}
 
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:18px;
-    margin-bottom:48px;
-    flex-wrap:wrap;
-  }
-  .section-num{
-    font-family:var(--mono);
-    font-size:0.85rem;
-    color:var(--safety);
-    letter-spacing:0.04em;
-  }
-  .section-title{
-    font-family:var(--cond);
-    font-weight:700;
-    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
-    margin:0;
-  }
-  .section-rule{
-    flex:1;
-    min-width:60px;
-    height:1px;
-    background:var(--paper-line);
-    position:relative;
-    top:2px;
-  }
+.tag {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
 
-  /* ---------- ABOUT ---------- */
-  .about-grid{
-    display:grid;
-    grid-template-columns:1.3fr 0.7fr;
-    gap:56px;
-    align-items:start;
-  }
-  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
-  .about-text p{
-    font-size:1.08rem;
-    max-width:62ch;
-    color:#2a2f36;
-  }
-  .about-side{
-    border:1px solid var(--paper-line);
-    padding:22px;
-    background:var(--white);
-  }
-  .about-side h3{
-    font-family:var(--mono);
-    font-size:0.75rem;
-    letter-spacing:0.06em;
-    color:#666;
-    margin:0 0 14px 0;
-    text-transform:uppercase;
-  }
-  .about-side ul{
-    list-style:none;
-    margin:0; padding:0;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    font-family:var(--mono);
-    font-size:0.86rem;
-  }
-  .about-side li{
-    display:flex;
-    justify-content:space-between;
-    border-bottom:1px dashed var(--paper-line);
-    padding-bottom:8px;
-  }
-  .about-side li span:last-child{color:#555;}
+.hero h1 {
+  font: 800 clamp(48px, 8vw, 85px)/1.1 'Outfit', sans-serif;
+  margin: 20px 0;
+}
 
-  /* ---------- SKILLS (legend / schedule) ---------- */
-  .skills-table{
-    width:100%;
-    border-collapse:collapse;
-    border:1px solid var(--paper-line);
-    background:var(--white);
-  }
-  .skills-table caption{
-    text-align:left;
-    font-family:var(--mono);
-    font-size:0.75rem;
-    color:#666;
-    padding:0 0 14px 0;
-    letter-spacing:0.04em;
-  }
-  .skills-table th, .skills-table td{
-    text-align:left;
-    padding:14px 16px;
-    border-bottom:1px solid var(--paper-line);
-    font-size:0.92rem;
-  }
-  .skills-table th{
-    font-family:var(--mono);
-    font-size:0.72rem;
-    letter-spacing:0.06em;
-    color:#666;
-    text-transform:uppercase;
-    background:#eeeade;
-    border-bottom:1px solid var(--paper-line);
-  }
-  .skills-table tr:last-child td{border-bottom:none;}
-  .hatch-cell{display:flex; align-items:center; gap:10px;}
-  .swatch{
-    width:16px; height:16px;
-    flex:none;
-    border:1px solid var(--ink);
-    background:
-      repeating-linear-gradient(45deg, var(--safety) 0 2px, transparent 2px 6px);
-  }
-  .swatch.mid{
-    background:
-      repeating-linear-gradient(45deg, var(--blueprint) 0 2px, transparent 2px 6px);
-  }
-  .swatch.low{
-    background:
-      repeating-linear-gradient(45deg, #999 0 2px, transparent 2px 6px);
-  }
+.hero h1 span { color: var(--gold); }
 
-  /* ---------- PROJECTS (drawing sheets) ---------- */
-  .placeholder-note{
-    font-family:var(--mono);
-    font-size:0.8rem;
-    color:#7a6f57;
-    background:#efe7d0;
-    border:1px dashed #c9b98a;
-    padding:12px 16px;
-    margin-bottom:36px;
-    max-width:62ch;
-  }
-  .projects-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
-    gap:26px;
-  }
-  .sheet{
-    background:var(--white);
-    border:1px solid var(--paper-line);
-    display:flex;
-    flex-direction:column;
-    position:relative;
-    transition:border-color .2s ease, box-shadow .2s ease;
-  }
-  .sheet:hover, .sheet:focus-within{
-    border-color:var(--blueprint);
-  }
-  .sheet-view{
-    aspect-ratio:4/3;
-    background:
-      linear-gradient(var(--blueprint-line-soft) 1px, transparent 1px),
-      linear-gradient(90deg, var(--blueprint-line-soft) 1px, transparent 1px),
-      var(--blueprint);
-    background-size:22px 22px, 22px 22px, auto;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .sheet-view svg{width:52%; height:52%; opacity:0.85;}
-  .sheet-body{
-    padding:20px 20px 0 20px;
-    flex:1;
-  }
-  .sheet-tag{
-    font-family:var(--mono);
-    font-size:0.7rem;
-    color:var(--safety);
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-  }
-  .sheet-title{
-    font-family:var(--cond);
-    font-weight:700;
-    font-size:1.2rem;
-    margin:8px 0 8px 0;
-  }
-  .sheet-desc{
-    font-size:0.92rem;
-    color:#444;
-    margin:0 0 16px 0;
-  }
-  .sheet-titleblock{
-    border-top:1px solid var(--paper-line);
-    padding:12px 20px;
-    display:flex;
-    justify-content:space-between;
-    font-family:var(--mono);
-    font-size:0.7rem;
-    color:#666;
-    letter-spacing:0.02em;
-  }
+.hero h2 {
+  color: #ddd;
+  font-size: 21px;
+  font-weight: 500;
+}
 
-  /* ---------- CONTACT (title block) ---------- */
-  .titleblock-wrap{
-    border:1px solid var(--ink);
-    background:var(--white);
-  }
-  .tb-top{
-    display:grid;
-    grid-template-columns:1.4fr 1fr;
-  }
-  @media (max-width:700px){ .tb-top{grid-template-columns:1fr;} }
-  .tb-main{
-    padding:38px;
-    border-right:1px solid var(--ink);
-  }
-  @media (max-width:700px){ .tb-main{border-right:none; border-bottom:1px solid var(--ink);} }
-  .tb-main h3{
-    font-family:var(--cond);
-    font-weight:700;
-    font-size:1.9rem;
-    margin:0 0 12px 0;
-  }
-  .tb-main p{
-    color:#333;
-    max-width:48ch;
-    margin:0 0 26px 0;
-  }
-  .tb-fields{
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    border-top:1px solid var(--paper-line);
-  }
-  .tb-field{
-    padding:16px 20px;
-    border-right:1px solid var(--paper-line);
-    border-bottom:1px solid var(--paper-line);
-  }
-  .tb-field:nth-child(2n){border-right:none;}
-  .tb-field label{
-    display:block;
-    font-family:var(--mono);
-    font-size:0.68rem;
-    letter-spacing:0.06em;
-    color:#888;
-    text-transform:uppercase;
-    margin-bottom:6px;
-  }
-  .tb-field a, .tb-field span.val{
-    font-family:var(--mono);
-    font-size:0.92rem;
-    text-decoration:none;
-    color:var(--ink);
-    word-break:break-word;
-  }
-  .tb-field a:hover{color:var(--safety);}
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  margin: 20px 0 32px;
+}
 
-  form.tb-form{
-    padding:38px;
-    display:flex;
-    flex-direction:column;
-    gap:16px;
-  }
-  form.tb-form label{
-    font-family:var(--mono);
-    font-size:0.68rem;
-    letter-spacing:0.06em;
-    color:#888;
-    text-transform:uppercase;
-    display:block;
-    margin-bottom:6px;
-  }
-  form.tb-form input, form.tb-form textarea{
-    width:100%;
-    border:1px solid var(--paper-line);
-    background:var(--paper);
-    padding:11px 12px;
-    font-family:var(--sans);
-    font-size:0.92rem;
-    color:var(--ink);
-  }
-  form.tb-form input:focus, form.tb-form textarea:focus{
-    outline:none;
-    border-color:var(--blueprint);
-    background:var(--white);
-  }
-  form.tb-form textarea{resize:vertical; min-height:90px;}
-  .form-status{
-    font-family:var(--mono);
-    font-size:0.78rem;
-    color:var(--safety-dark);
-    min-height:1em;
-  }
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: .3s;
+  margin: 5px 8px 5px 0;
+}
 
-  footer{
-    padding:28px 0 40px 0;
-    text-align:center;
-    font-family:var(--mono);
-    font-size:0.74rem;
-    color:#8a8474;
+.btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn-outline:hover { color: #111; }
+
+section { padding: 100px 0; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title span {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-title h2 {
+  font: 700 38px 'Outfit', sans-serif;
+  margin-top: 8px;
+}
+
+.section-title h2::after {
+  content: '';
+  display: block;
+  width: 55px;
+  height: 3px;
+  background: var(--gold);
+  margin: 15px auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 390px;
+  background:
+    linear-gradient(135deg, rgba(214,173,96,.2), transparent),
+    url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800') center/cover;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.about-text h3 {
+  font: 700 29px 'Outfit', sans-serif;
+  margin-bottom: 18px;
+}
+
+.about-text h3 span { color: var(--gold); }
+
+.about-text p { color: var(--muted); margin-bottom: 15px; }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.info-grid div {
+  padding: 13px;
+  background: var(--surface);
+  border-left: 2px solid var(--gold);
+  font-size: 13px;
+}
+
+.info-grid strong { color: var(--gold); }
+
+.dark-section { background: #0e0e0e; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.card i {
+  font-size: 29px;
+  color: var(--gold);
+  margin-bottom: 19px;
+}
+
+.card h3 {
+  font: 600 20px 'Outfit', sans-serif;
+  margin-bottom: 12px;
+}
+
+.card p { color: var(--muted); font-size: 14px; }
+
+.card .date {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 50px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.skill-info span:last-child { color: var(--gold); }
+
+.progress {
+  height: 7px;
+  background: #292929;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #a77b35, #e9c77f);
+  border-radius: 10px;
+}
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.project img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.project:hover img { transform: scale(1.05); }
+
+.project-content { padding: 22px; }
+.project-content h3 { color: var(--gold); margin-bottom: 9px; }
+.project-content p { color: var(--muted); font-size: 14px; }
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  background: var(--surface);
+  margin-bottom: 15px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.contact-item i { color: var(--gold); font-size: 22px; }
+.contact-item p { color: var(--muted); font-size: 13px; }
+.contact-item a { overflow-wrap: anywhere; }
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: white;
+  font: inherit;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--gold); }
+
+.contact-form textarea { min-height: 140px; resize: vertical; }
+
+footer {
+  padding: 30px 0;
+  text-align: center;
+  background: #050505;
+  border-top: 1px solid var(--border);
+}
+
+footer p { color: var(--muted); font-size: 13px; }
+footer span { color: var(--gold); }
+
+.socials { margin-top: 18px; }
+.socials a {
+  display: inline-flex;
+  width: 39px;
+  height: 39px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  margin: 0 5px;
+  color: var(--gold);
+  transition: .3s;
+}
+.socials a:hover { background: var(--gold); color: black; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #101010;
+    flex-direction: column;
+    gap: 20px;
   }
+  .nav-links.active { display: flex; }
+  .menu-btn { display: block; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .cards, .project-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:560px) {
+  section { padding: 75px 0; }
+  .hero h1 { font-size: 53px; }
+  .hero h2 { font-size: 17px; }
+  .cards, .project-grid, .skills-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+  .section-title h2 { font-size: 31px; }
+}
 </style>
 </head>
+
 <body>
 
-<header class="site-nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-mark"><span class="dot"></span> A.I.J.K. CHISHTY</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">CHISHTY<span>.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu-btn" id="menuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+  </nav>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-frame" aria-hidden="true">
-    <span class="tick tl"></span><span class="tick tr"></span>
-    <span class="tick bl"></span><span class="tick br"></span>
-  </div>
-
-  <div class="hero-draft" aria-hidden="true">
-    <svg viewBox="0 0 260 260" fill="none">
-      <circle cx="130" cy="130" r="90" class="draw-line d1" stroke="#8fb8d6" stroke-width="1.2"/>
-      <line x1="20" y1="130" x2="240" y2="130" class="draw-line d2" stroke="#8fb8d6" stroke-width="1"/>
-      <line x1="130" y1="20" x2="130" y2="240" class="draw-line d3" stroke="#8fb8d6" stroke-width="1"/>
-      <rect x="70" y="70" width="120" height="120" class="draw-line d4" stroke="#e0611d" stroke-width="1.4"/>
-      <g class="fade-pt" fill="#dce8f2" font-family="IBM Plex Mono" font-size="9">
-        <text x="132" y="24">N</text>
-        <text x="196" y="133">E</text>
-        <text x="132" y="235">S</text>
-        <text x="26" y="133">W</text>
-      </g>
-    </svg>
-  </div>
-
-  <div class="hero-inner">
-    <p class="hero-eyebrow"><span class="rule"></span> BSC CIVIL ENGINEERING &mdash; DWG NO. 001</p>
-    <h1 class="hero-name">Ahmed Ibne Jiyad<br>Khan Chishty</h1>
-    <p class="hero-role">Civil Engineering student with a focus on CAD drafting, site layouts, and construction-site practice.</p>
-    <div class="hero-cta">
-      <a href="#education" class="btn btn-solid">View education</a>
-      <a href="#contact" class="btn btn-outline">Get in touch</a>
-    </div>
-  </div>
-
-  <div class="scroll-cue" aria-hidden="true">
-    SCROLL
-    <svg viewBox="0 0 12 16"><path d="M6 0 V14 M1 9 L6 14 L11 9" stroke="#8fb8d6" stroke-width="1.2" fill="none"/></svg>
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="container hero-content reveal">
+    <span class="tag">Welcome to my portfolio</span>
+    <h1>Hi, I'm <span>Chishty</span></h1>
+    <h2>Civil Engineering Student</h2>
+    <p>
+      Diploma in Civil Engineering and currently pursuing
+      a BSc in Civil Engineering. Passionate about construction,
+      structural engineering, CAD design and modern infrastructure.
+    </p>
+    <a href="#projects" class="btn">Explore My Work</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
   </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-num">01</span>
-      <h2 class="section-title">About</h2>
-      <span class="section-rule"></span>
+  <div class="container">
+    <div class="section-title">
+      <span>GET TO KNOW ME</span>
+      <h2>About Me</h2>
     </div>
-    <div class="about-grid">
+
+    <div class="about-grid reveal">
+      <div class="about-image"></div>
+
       <div class="about-text">
-        <p>I'm a BSc Civil Engineering student with a strong interest in CAD drafting and construction site work. I have working knowledge of AutoCAD (2D &amp; 3D) and a clear understanding of basic civil drawings, layouts, and site-related practices.</p>
-        <p>I enjoy translating design intent into accurate, buildable drawings — from plans and elevations to structural details — and I'm keen to build hands-on site experience alongside my drafting work.</p>
-      </div>
-      <div class="about-side">
-        <h3>Quick facts</h3>
-        <ul>
-          <li><span>Field</span><span>Civil Engineering</span></li>
-          <li><span>Status</span><span>BSc Student</span></li>
-          <li><span>Focus</span><span>CAD &amp; Site Work</span></li>
-          <li><span>Software</span><span>AutoCAD 2D/3D</span></li>
-          <li><span>Based in</span><span>Dhaka, Bangladesh</span></li>
-        </ul>
+        <h3>Building Knowledge, <span>Creating the Future.</span></h3>
+        <p>
+          Hello! I'm Chishty, a Civil Engineering student with
+          a Diploma in Civil Engineering background. I am currently
+          pursuing my BSc in Civil Engineering.
+        </p>
+        <p>
+          My interests include structural engineering, construction
+          technology, AutoCAD drafting, site supervision and
+          infrastructure development.
+        </p>
+
+        <div class="info-grid">
+          <div><strong>Name:</strong> Chishty</div>
+          <div><strong>Profession:</strong> Student</div>
+          <div><strong>Location:</strong> Dhaka, Bangladesh</div>
+          <div><strong>Email:</strong> ahamedchishty16@gmail.com</div>
+        </div>
+
+        <a href="#contact" class="btn">Let's Connect</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- EDUCATION -->
+<section class="dark-section" id="education">
+  <div class="container">
+    <div class="section-title">
+      <span>MY ACADEMIC JOURNEY</span>
+      <h2>Education</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>BSc in Civil Engineering</h3>
+        <p>Dhaka International University (DIU)</p>
+        <span class="date">Currently Studying</span>
+      </div>
+
+      <div class="card reveal">
+        <i class="fas fa-building"></i>
+        <h3>Diploma in Civil Engineering</h3>
+        <p>Dhaka Polytechnic Institute</p>
+        <span class="date">Completed</span>
+      </div>
+
+      <div class="card reveal">
+        <i class="fas fa-school"></i>
+        <h3>Secondary Education</h3>
+        <p>Bangladesh-Korea Technical Training Centre, Chittagong</p>
+        <span class="date">SSC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
 <section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Skills</h2>
-      <span class="section-rule"></span>
+  <div class="container">
+    <div class="section-title">
+      <span>MY EXPERTISE</span>
+      <h2>Technical Skills</h2>
     </div>
-    <table class="skills-table">
-      <caption>LEGEND — proficiency indicated by hatch density</caption>
-      <thead>
-        <tr><th>Skill</th><th>Category</th><th>Level</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>AutoCAD 2D &amp; 3D Drafting</td>
-          <td>CAD Drafting</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-        <tr>
-          <td>Section, Elevation &amp; Plan Drawing</td>
-          <td>CAD Drafting</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-        <tr>
-          <td>Structural Drawing &amp; Design</td>
-          <td>Structural</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-        <tr>
-          <td>Building Maintenance</td>
-          <td>Site Practice</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-        <tr>
-          <td>Construction</td>
-          <td>Site Practice</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-        <tr>
-          <td>Site Layout Reading</td>
-          <td>Site Practice</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-        <tr>
-          <td>Technical Drawing Interpretation</td>
-          <td>Drafting</td>
-          <td class="hatch-cell"><span class="swatch"></span> Working knowledge</td>
-        </tr>
-      </tbody>
-    </table>
+
+    <div class="skills-grid reveal">
+      <div>
+        <div class="skill-info"><span>AutoCAD 2D</span><span>Proficient</span></div>
+        <div class="progress"><div style="width:85%"></div></div>
+      </div>
+
+      <div>
+        <div class="skill-info"><span>AutoCAD 3D</span><span>Intermediate</span></div>
+        <div class="progress"><div style="width:65%"></div></div>
+      </div>
+
+      <div>
+        <div class="skill-info"><span>Drawing Interpretation</span><span>Proficient</span></div>
+        <div class="progress"><div style="width:80%"></div></div>
+      </div>
+
+      <div>
+        <div class="skill-info"><span>Site Supervision</span><span>Intermediate</span></div>
+        <div class="progress"><div style="width:70%"></div></div>
+      </div>
+
+      <div>
+        <div class="skill-info"><span>Construction Materials</span><span>Intermediate</span></div>
+        <div class="progress"><div style="width:70%"></div></div>
+      </div>
+
+      <div>
+        <div class="skill-info"><span>MS Office</span><span>Proficient</span></div>
+        <div class="progress"><div style="width:80%"></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="education">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Education</h2>
-      <span class="section-rule"></span>
+<!-- PROJECTS -->
+<section class="dark-section" id="projects">
+  <div class="container">
+    <div class="section-title">
+      <span>MY WORK</span>
+      <h2>Projects & Experience</h2>
     </div>
 
-    <table class="skills-table">
-      <caption>RECORD — academic qualifications</caption>
-      <thead>
-        <tr><th>Qualification</th><th>Institution</th><th>Status</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>BSc in Civil Engineering</td>
-          <td>Dhaka International University</td>
-          <td class="hatch-cell"><span class="swatch mid"></span> Currently studying</td>
-        </tr>
-        <tr>
-          <td>Diploma in Civil Engineering</td>
-          <td>Dhaka Polytechnic Institute</td>
-          <td class="hatch-cell"><span class="swatch"></span> Graduated</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="project-grid">
+      <div class="project reveal">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700" alt="Construction site">
+        <div class="project-content">
+          <h3>Construction Site Experience</h3>
+          <p>Site visits, construction monitoring and understanding building operations.</p>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700" alt="Architectural drawings">
+        <div class="project-content">
+          <h3>CAD & Technical Drawing</h3>
+          <p>Practice in 2D and 3D CAD design and technical drawing interpretation.</p>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=700" alt="Modern building">
+        <div class="project-content">
+          <h3>Academic Engineering Projects</h3>
+          <p>Engineering assignments, structural concepts and academic learning.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Contact</h2>
-
-      <span class="section-rule"></span>
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="container">
+    <div class="section-title">
+      <span>QUALIFICATIONS</span>
+      <h2>Certificates & Training</h2>
     </div>
 
-    <div class="titleblock-wrap">
-      <div class="tb-top">
-        <div class="tb-main">
-          <h3>Let's talk</h3>
-          <p>Open to internships, drafting work, and site opportunities. Reach out directly or use the form.</p>
-          <div class="tb-fields">
-            <div class="tb-field">
-              <label>Drawn by</label>
-              <span class="val">A. I. J. K. Chishty</span>
-            </div>
-            <div class="tb-field">
-              <label>Email</label>
-              <a href="mailto:ahamedchishty16@gmail.com">ahamedchishty16@gmail.com</a>
-            </div>
-            <div class="tb-field">
-              <label>LinkedIn</label>
-              <a href="https://www.linkedin.com/in/ahmed-chishty-0366423a2/" target="_blank" rel="noopener">linkedin.com/in/ahmed-chishty-0366423a2</a>
-            </div>
-            <div class="tb-field">
-              <label>Location</label>
-              <span class="val">Dhaka, Bangladesh</span>
-            </div>
+    <div class="cards">
+      <div class="card reveal">
+        <i class="fas fa-certificate"></i>
+        <h3>CAD Operations</h3>
+        <p>NTVQF Level-III</p>
+      </div>
+
+      <div class="card reveal">
+        <i class="fas fa-drafting-compass"></i>
+        <h3>AutoCAD Training</h3>
+        <p>AutoCAD 2D & 3D and 3D Studio Max.</p>
+      </div>
+
+      <div class="card reveal">
+        <i class="fas fa-hard-hat"></i>
+        <h3>Steel Binding & Fabrication</h3>
+        <p>Technical training in construction-related skills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="dark-section" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <span>GET IN TOUCH</span>
+      <h2>Contact Me</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h3>Email</h3>
+            <p><a href="mailto:ahamedchishty16@gmail.com">ahamedchishty16@gmail.com</a></p>
           </div>
         </div>
 
-        <form class="tb-form" id="contactForm">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
           <div>
-            <label for="cf-name">Name</label>
-            <input type="text" id="cf-name" name="name" required>
+            <h3>Phone</h3>
+            <p><a href="tel:+8801841680071">01841680071</a></p>
           </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fas fa-location-dot"></i>
           <div>
-            <label for="cf-email">Email</label>
-            <input type="email" id="cf-email" name="email" required>
+            <h3>Location</h3>
+            <p>Dhaka, Bangladesh</p>
           </div>
-          <div>
-            <label for="cf-msg">Message</label>
-            <textarea id="cf-msg" name="message" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-solid" style="align-self:flex-start;">Send message</button>
-          <p class="form-status" id="formStatus" role="status"></p>
-        </form>
+        </div>
+
+        <div class="socials">
+          <!-- Replace # with your actual social profile links -->
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
       </div>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="senderName" placeholder="Your Name" required>
+        <input type="email" id="senderEmail" placeholder="Your Email" required>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button class="btn" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+      </form>
     </div>
   </div>
 </section>
 
 <footer>
-  &copy; <span id="year"></span> Ahmed Ibne Jiyad Khan Chishty &mdash; Drafted with care.
+  <div class="container">
+    <p>© <span id="year"></span> <span>Chishty.</span> All Rights Reserved.</p>
+    <p>Designed with passion for Civil Engineering.</p>
+  </div>
 </footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  links.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      links.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
-  });
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
 
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('formStatus');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    const name = document.getElementById('cf-name').value.trim();
-    const email = document.getElementById('cf-email').value.trim();
-    const msg = document.getElementById('cf-msg').value.trim();
-    const subject = encodeURIComponent('Portfolio contact from ' + name);
-    const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-    window.location.href = 'mailto:ahamedchishty16@gmail.com?subject=' + subject + '&body=' + body;
-    status.textContent = 'Opening your email client…';
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
   });
+});
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+// Current year
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+// Contact form: opens email application
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('senderName').value;
+  const email = document.getElementById('senderEmail').value;
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value;
+
+  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+  const mailto = `mailto:ahamedchishty16@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailto;
+});
 </script>
 
 </body>
 </html>
+
